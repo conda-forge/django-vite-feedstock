@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-vite
+  version: "3.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-vite/django_vite-${{ version }}.tar.gz
+  sha256: fdb96b3f4307466d1edd1c19a79cf7dbfabb1a7827c5cb2991d9a6aae528c9db
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django >=3.2
+    # - black
+    # - Django >=3.2
+
+tests:
+- python:
+    imports:
+      - django_vite
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  summary: Integration of Vite in a Django project.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/MrBin99/django-vite
+
+extra:
+  recipe-maintainers:
+    - rxm7706
